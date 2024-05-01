@@ -196,13 +196,8 @@ int io_bench_parse_args(int argc, char **argv, io_bench_params_t *params)
 		params->wp = 100;
 	if (params->pass_once) {
 		params->seq = true;
-		if (params->wp && params->wp != 100) {
-			ERROR("iobench: write-once mode is for 100%% write only");
-			usage();
-		}
-		params->wp = 100;
 		if (params->rr) {
-			ERROR("iobench: write-once mode is not compatible with rr mode");
+			ERROR("iobench: pass-once mode is not compatible with rr mode");
 			usage();
 		}
 	}
