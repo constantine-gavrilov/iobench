@@ -56,6 +56,7 @@ typedef struct {
 	bool pass_once;
 	bool poll;
 	uint8_t wp;
+	uint8_t end_off;
 	io_eng_t engine;
 	char *pf_name;
 	char **devices;

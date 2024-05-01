@@ -139,6 +139,8 @@ static int sg_init_thread_ctx(io_bench_thr_ctx_t **pctx, io_bench_params_t *para
 		sg_destroy_thread_ctx(&sg_thr_ctx->iobench_ctx);
 		return rc;
 	}
+	if (params->end_off)
+		sg_thr_ctx->sg_handle.capacity = (sg_thr_ctx->sg_handle.capacity / 100) * params->end_off;
 
 	for (i = 0; i < params->qs; i++) {
 		fds[i] = sg_thr_ctx->sg_handle.ioctx[i].fd;

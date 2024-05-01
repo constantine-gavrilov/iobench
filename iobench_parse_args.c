@@ -24,7 +24,7 @@ DECLARE_BFN
 do { \
 	ERROR("Use as %s [-bs block_size] [-qs queue_size]  [-fail-on-err] [-seq] [-mlock] [-rr [-threads n] |-pass-once] [-hit-size value] [-pf pattern_file] [-t run_time_sec] [-delay seconds]" \
 	"[-numa |-cpuset set | -remap-numa numa@numa_list[:numa@numa_list]...] [-poll-idle-kernel-ms value] [-poll-idle-user-ms value] [-poll-kcpu-offset val] " \
-	"[-threads-per-dev] [-write | -wp value] [-print-hyst] [ -engine aio|aio_linux|uring|sg_aio|sg_uring|nvme|dio ] [-kiops kiops] [-max-lease-ms val] dev_list]", prog_name); \
+	"[-threads-per-dev] [-write | -wp value] [-end-off percent] [-print-hyst] [ -engine aio|aio_linux|uring|sg_aio|sg_uring|nvme|dio ] [-kiops kiops] [-max-lease-ms val] dev_list]", prog_name); \
 	return -1; \
 } while(0)
 
@@ -93,6 +93,13 @@ int io_bench_parse_args(int argc, char **argv, io_bench_params_t *params)
 			}
 		} else if (!strcmp(argv[0], "-wp")) {
 			if (params->wp || argc == 1 || sscanf(argv[1], "%hhu", &params->wp) != 1)
+				usage();
+			if (params->wp > 100)
+				usage();
+		} else if (!strcmp(argv[0], "-end-off")) {
+			if (params->end_off || argc == 1 || sscanf(argv[1], "%hhu", &params->end_off) != 1)
+				usage();
+			if (params->end_off > 100)
 				usage();
 		} else if (!strcmp(argv[0], "-cpuset")) {
 			if (params->cpuset || params->use_numa || argc == 1)

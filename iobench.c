@@ -600,6 +600,8 @@ static int set_device_context_fields(void)
 			ERROR("Failed to determine capacity for %s", init_params.devices[i]);
 			return -ENODEV;
 		}
+		if (init_params.end_off)
+			capacity = (capacity / 100) * init_params.end_off;
 
 		if (init_params.hit_size && init_params.hit_size < capacity)
 			capacity = init_params.hit_size;
